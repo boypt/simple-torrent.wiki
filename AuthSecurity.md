@@ -24,4 +24,5 @@ WantedBy=multi-user.target
 ```
 * `user:ctorrent` is the default basic authentication in the form of username:password, CHANGE it.
 * `User=root` let the program running under root, this maybe a security breach, CHANGE it.
+* Now your username and password are transmitting in HTTP plain text (base64 encoded), consider using https, or a frontend web server, eg: Caddy/Nginx. See:[Behind WebServer (reverse proxying)](https://github.com/boypt/simple-torrent/wiki/ReverseProxy)
 * After editing the unit file, run `systemctl daemon-reload` then `systemctl restart cloud-torrent`.
