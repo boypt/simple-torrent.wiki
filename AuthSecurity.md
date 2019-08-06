@@ -4,7 +4,7 @@ The quick install script let you install `Simple Torrent` with oneline commnad, 
 bash <(wget -qO- https://raw.githubusercontent.com/boypt/simple-torrent/master/scripts/quickinstall.sh)
 ```
 
-The script install a systemd unit under `/etc/systemd/system/cloud-torrent.service`:
+The script install a systemd unit as `/etc/systemd/system/cloud-torrent.service`:
 
 ```
 [Unit]
@@ -14,7 +14,8 @@ After=network.target
 [Service]
 Type=simple
 User=root
-ExecStart=/usr/local/bin/cloud-torrent -a 'user:ctorrent' -c /etc/cloud-torrent.json --host 0.0.0.0 --port 3000
+WorkingDirectory=~
+ExecStart=/usr/local/bin/cloud-torrent -a 'user:ctorrent' -c ./cloud-torrent.json --host 0.0.0.0 --port 3000
 Restart=always
 RestartSec=3
 
