@@ -4,7 +4,7 @@ A front web server is needed, and some tweak config to let to let the real time 
 
 # Nginx
 
-Nginx needs to hold a long connection to backend to keep the EventStream connected. The tweak is that `/sync` needed these 2 lines.
+Nginx needs to hold a long connection to backend to keep the EventStream connected. The key tweak is that path `/sync` needed these 2 lines.
 
 ```
         proxy_set_header Connection '';
@@ -12,6 +12,7 @@ Nginx needs to hold a long connection to backend to keep the EventStream connect
 ```
 
 ## Full Example: Nginx with dedicated domain
+
 ```text
 server {
     listen 443 ssl http2;
@@ -65,7 +66,7 @@ server {
 
 # Caddy
 
-Everything gets easier when it comes with caddy.
+Everything gets easy when it comes with caddy!
 
 ## Full Example: Caddy with dedicated domain
 ```text
