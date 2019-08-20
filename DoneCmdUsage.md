@@ -1,7 +1,8 @@
 # About DoneCmd
 
-`DoneCmd` is an external program called when a task is finished with environment variables.
+`DoneCmd` is an external program called when a task is finished. The program must be executable (eg: mode `0755`).
 
+The following environment variables are set:
 ```
 CLD_DIR=/path/of/DownloadDirectory
 CLD_PATH=Torrent-Downloaded-File-OR-Dir
@@ -13,3 +14,20 @@ CLD_TYPE=file
 * `CLD_PATH` is the downloaded file path, joining `CLD_DIR` and `CLD_PATH` will be the absolute path to the downloaded file.
 * `CLD_SIZE` is the file size in bytes. When `CLD_TYPE=torrent`, is the whole torrent size.
 * `CLD_TYPE` is the calling event type, for each torrent task `DoneCmd` will be called at least twice (multiple times if the torrent has more than one file), once with `CLD_TYPE=file` when a file is completed, and `CLD_TYPE=torrent` when the whole torrent completed.
+
+# Trouble Shooting
+
+SimpleTorrent logs details when running `DoneCmd`, heres example output from `journalctl`:
+
+```
+Aug 19 16:41:41 host.net cloud-torrent[8522]: [DoneCmd] [/usr/local/bin/add2aria2.py] environ:[LANG=en_US.utf8 PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin HOME=/var/lib/nginx LOGNAME=nginx USER=nginx SHELL=/sbin/nologin CLD_DIR=/srv/http/dl/cloud CLD_PATH=魔道祖师 羡云篇 01.mp4 CLD_SIZE=324558998 CLD_TYPE=file]
+Aug 19 16:41:42 host.net cloud-torrent[8522]: [DoneCmd] Output: ID:[256] AddURL: xxxx----.mp4
+```
+
+The first line is the external program and it's starting environment virables, other than those starts with `CLD_`, they are derived from SimpleTorrent.
+
+The second line is the stdout/stderr output combined from the external program.
+
+If there were errors running the program, the message also logged here.
+
+Note that there maybe spaces in the variable `CLD_PATH`, when the program is an shell script, remember to double quote it: `echo "$CLD_PATH"`
