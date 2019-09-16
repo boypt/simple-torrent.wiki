@@ -48,5 +48,5 @@ Some of the item can be changed in the WEB UI on the fly, by clicking the first 
 * `IncomingPort` The port SimpleTorrent listens to.
 * `DoneCmd` An external program to call on task finished. See [DoneCmd Usage](https://github.com/boypt/simple-torrent/wiki/DoneCmdUsage).
 * `SeedRatio` The ratio of task Upload/Download data when reached, the task will be stop.
-* `UploadRate`/`DownloadRate` The global speed limiter, a fixed level amoung `Low`(~50k/s), `Medium`(~500k/s) and `High`(~1500k/s) is accepted as value, all other values (or empty) will result in unlimited rate.
+* `UploadRate`/`DownloadRate` The global speed limiter, a fixed level amoung `Low`(~50k/s), `Medium`(~500k/s) and `High`(~1500k/s) is accepted , `Unlimited` / `0` or empty result in unlimited rate, or a customed value eg: `850k`/`720kb`/`2.85MB`.
 * `TrackerListURL`: A https URL to a trackers list, this option is design to retrive public trackers from [ngosang/trackerslist](https://github.com/ngosang/trackerslist). If configred, all trackers will be added to each torrent task.
