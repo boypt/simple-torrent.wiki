@@ -11,7 +11,8 @@ Some of the item can be changed in the WEB UI on the fly, by clicking the first 
 ```json
 {
   "AutoStart": true,
-  "Debug": false,
+  "EngineDebug": false,
+  "MuteEngineLog": true,
   "ObfsPreferred": true,
   "ObfsRequirePreferred": false,
   "DisableTrackers": false,
@@ -25,14 +26,16 @@ Some of the item can be changed in the WEB UI on the fly, by clicking the first 
   "SeedRatio": 1.5,
   "UploadRate": "High",
   "DownloadRate": "Unlimited",
-  "TrackerListURL": "https://raw.githubusercontent.com/ngosang/trackerslist/master/trackers_best.txt"
+  "TrackerListURL": "https://raw.githubusercontent.com/ngosang/trackerslist/master/trackers_best.txt",
+  "AlwaysAddTrackers": true
 }
 ```
 
 ## Explaination of each item
 
 * `AutoStart`: Whether start torrent task on added Magnet/Torrent.
-* `Debug` Print debug log from torrent engine (lots of them)
+* `EngineDebug`: Print debug log from `anacrolix/torrent` engine (lots of them)
+* `MuteEngineLog`: `anacrolix/torrent` engine prints chunks exchanging logs, normal user can just mute them.
 * `ObfsPreferred`: Whether torrent header obfuscation is preferred.
 * `ObfsRequirePreferred`: Whether the value of `ObfsPreferred` is a strict requirement. This hides torrent traffic from being censored.
 * `DisableTrackers`: Don't announce to trackers. This only leaves DHT to discover peers.
