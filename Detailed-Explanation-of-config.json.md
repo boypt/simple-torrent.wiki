@@ -27,7 +27,8 @@ Some of the item can be changed in the WEB UI on the fly, by clicking the first 
   "UploadRate": "High",
   "DownloadRate": "Unlimited",
   "TrackerListURL": "https://raw.githubusercontent.com/ngosang/trackerslist/master/trackers_best.txt",
-  "AlwaysAddTrackers": true
+  "AlwaysAddTrackers": true,
+  "ProxyURL": ""
 }
 ```
 
@@ -50,3 +51,4 @@ Some of the item can be changed in the WEB UI on the fly, by clicking the first 
 * `SeedRatio` The ratio of task Upload/Download data when reached, the task will be stop.
 * `UploadRate`/`DownloadRate` The global speed limiter, a fixed level amoung `Low`(~50k/s), `Medium`(~500k/s) and `High`(~1500k/s) is accepted , `Unlimited` / `0` or empty result in unlimited rate, or a customed value eg: `850k`/`720kb`/`2.85MB`.
 * `TrackerListURL`: A https URL to a trackers list, this option is design to retrive public trackers from [ngosang/trackerslist](https://github.com/ngosang/trackerslist). If configred, all trackers will be added to each torrent task.
+* `ProxyURL`: Sets usage of Socks5 Proxy. Authentication should be included in the url if needed. Example: `socks5://demo:demo@192.168.99.100:1080`
