@@ -54,7 +54,7 @@ server {
     }
 
     location /ctorrent/sync {
-        proxy_pass http://127.0.0.1:3000/; # note the trailing slash here, it matters!
+        proxy_pass http://127.0.0.1:3000/sync;
         proxy_set_header Connection '';
         proxy_http_version 1.1;
         chunked_transfer_encoding off;
