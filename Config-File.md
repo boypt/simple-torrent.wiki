@@ -79,7 +79,10 @@ IncomingPort: 50007
 // IncomingPort The port SimpleTorrent listens to.
 
 DoneCmd: ""
-// DoneCmd An external program to call on task finished. See [DoneCmd Usage](https://github.com/boypt/simple-torrent/wiki/DoneCmdUsage).
+// DoneCmd is An external program to call on task finished. See [DoneCmd Usage](https://github.com/boypt/simple-torrent/wiki/DoneCmdUsage).
+
+DoneCmdThreshold: "30s"
+// DoneCmdThreshold is a time duration since the task started. `DoneCmd` will not be called if the task is finished within this duration. This prevents files already in the download directory but a task is re-added to download the same file, calling the `DoneCmd` too soon. If you have a fast internet connection that a task takes only few seconds, set to `"0"` to disable this feature.
 
 SeedRatio: 1.5
 // SeedRatio The ratio of task Upload/Download data when reached, the task will be stop.
