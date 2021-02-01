@@ -2,7 +2,11 @@
 
 `DoneCmd` is an external program called when a task is finished. The program must be executable (eg: mode `0755`).
 
-The following environment variables are set:
+`DoneCmdThreshold: "30s"`
+
+DoneCmdThreshold is a time duration since the task started. `DoneCmd` will not be called if the task is finished within this duration. This prevents files already in the download directory but a task is re-added to download the same file, calling the `DoneCmd` too soon. If you have a fast internet connection that a task takes only few seconds, set to `"0"` to disable this feature.
+
+When `DoneCmd` is called, the following environment variables are set:
 ```
 CLD_DIR=/path/of/DownloadDirectory
 CLD_PATH=Torrent-Downloaded-File-OR-Dir
