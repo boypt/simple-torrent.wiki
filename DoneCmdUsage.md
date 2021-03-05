@@ -10,6 +10,7 @@ CLD_SIZE=46578901
 CLD_TYPE=file
 CLD_HASH=12345678901234567890abcdefgabcdefg
 CLD_RESTAPI=127.0.0.1:2001
+CLD_STARTTS=
 ```
 
 * `CLD_DIR` is same with `DownloadDirectory` in the config.
@@ -18,6 +19,7 @@ CLD_RESTAPI=127.0.0.1:2001
 * `CLD_TYPE` is the calling event type, for each torrent task `DoneCmd` will be called at least twice (multiple times if the torrent has more than one file), once with `CLD_TYPE=file` when a file is completed, and `CLD_TYPE=torrent` when the whole torrent completed.
 * `CLD_HASH` is the hash of the torrent.
 * `CLD_RESTAPI` is the `--rest-api` argument of the program.
+* `CLD_STARTTS` is the Unix timestamp that the task was started.
 
 An example of bash script using this env varilables to do useful things, is provided under [scripts/doneCMD.sh](/boypt/simple-torrent/blob/master/scripts/doneCMD.sh)
 
