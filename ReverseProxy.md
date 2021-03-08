@@ -64,9 +64,42 @@ server {
 }
 ```
 
-# Caddy
+# Caddy2
 
 Everything gets easy when it comes with caddy!
+```text
+https://your.domain.tld {
+  reverse_proxy * localhost:1300
+}
+```
+
+## Full Example: Caddy with shared domain, under directory
+```text
+https://your.domain.tld {
+  #... other path config
+
+  handle_path /cloud/* {
+    rewrite * {path}
+    reverse_proxy localhost:1300
+  }
+}
+```
+
+Exclude the `/dl/` path, allowing download files without authentication.
+
+```text
+https://your.domain.tld {
+  @cld not path /dl/*
+  reverse_proxy @cld localhost:1300
+
+  file_server * {
+    root /srv/http/
+    browse
+  }
+}
+```
+
+# Caddy1 (caddy reached it's end of life)
 
 ## Full Example: Caddy with dedicated domain
 ```text
@@ -76,7 +109,6 @@ https://your.domain.tld {
   }
 }
 ```
-
 
 ## Full Example: Caddy with shared domain, under directory
 
