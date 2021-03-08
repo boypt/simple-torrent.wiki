@@ -75,7 +75,7 @@ https://your.domain.tld {
 }
 ```
 
-## Full Example: Exclude the `/dl/` path, allowing download files without authentication.
+## Full Example: Exclude the `/dl/` path, allowing to download files without authentication.
 ```text
 https://your.domain.tld {
   @cld not path /dl/*
@@ -88,7 +88,7 @@ https://your.domain.tld {
 }
 ```
 
-## Full Example: Caddy with shared domain, under directory
+## Full Example: shared domain with other application, under a directory
 ```text
 https://your.domain.tld {
   #... other path config
