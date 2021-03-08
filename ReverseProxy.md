@@ -67,9 +67,24 @@ server {
 # Caddy2
 
 Everything gets easy when it comes with caddy!
+
+## Full Example: Simple reverse proxy
 ```text
 https://your.domain.tld {
   reverse_proxy * localhost:1300
+}
+```
+
+## Full Example: Exclude the `/dl/` path, allowing download files without authentication.
+```text
+https://your.domain.tld {
+  @cld not path /dl/*
+  reverse_proxy @cld localhost:1300
+
+  file_server * {
+    root /srv/http/  #the upper path of the download dir
+    browse
+  }
 }
 ```
 
@@ -85,19 +100,7 @@ https://your.domain.tld {
 }
 ```
 
-Exclude the `/dl/` path, allowing download files without authentication.
 
-```text
-https://your.domain.tld {
-  @cld not path /dl/*
-  reverse_proxy @cld localhost:1300
-
-  file_server * {
-    root /srv/http/
-    browse
-  }
-}
-```
 
 # Caddy1 (caddy reached it's end of life)
 
