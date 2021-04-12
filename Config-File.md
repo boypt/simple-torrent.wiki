@@ -63,6 +63,13 @@ DisableTrackers: false
 DisableIPv6: false
 // DisableIPv6 Don't connect to IPv6 peers.
 
+DisableUTP: false
+// Disable UTP in the torrent protocol.
+// In recent versions, the UTP process cause quite high CPU usage. Set to true can ease the situation.
+
+NoDefaultPortForwarding: true
+// Don't broadcast the UPNP request for gateway port forwarding, which is unnecessary in machines that has public IP (of which this program is mean for?)
+
 DownloadDirectory: /home/ubuntu/Workdir/cloud-torrent/downloads
 // DisableEncryption A switch disables [BitTorrent protocol encryption](https://en.wikipedia.org/wiki/BitTorrent_protocol_encryption)
 
