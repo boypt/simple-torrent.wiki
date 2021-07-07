@@ -1,19 +1,15 @@
-It's common usage that runinng `Simple Torrent` on a server together with other services. It's nice to let them share the same web port or even domain.
-
-A front web server is needed, and some tweak config to let to let the real time event stream goes through.
-
+It's a common usage that running `Simple Torrent` behind a proxy server.
 # Nginx
-
-Nginx needs to hold a long connection to backend to keep the EventStream connected. The key tweak is that path `/sync` needed these 2 lines.
-
-```
-        proxy_set_header Connection '';
-        proxy_http_version 1.1;
-```
 
 ## Full Example: Nginx with dedicated domain
 
 ```text
+
+map $http_upgrade $connection_upgrade {
+    default upgrade;
+    '' 	    keep-alive;
+}
+
 server {
     listen 443 ssl http2;
     listen [::]:443 ssl http2;
@@ -21,23 +17,25 @@ server {
     ssl_certificate /usr/local/nginx/ssl/wildcard.crt;
     ssl_certificate_key /usr/local/nginx/ssl/wildcard.key;
 
-    location / {
-        proxy_pass http://127.0.0.1:3000;
-    }
-
-    location /sync {
-        proxy_pass http://127.0.0.1:3000;
-        proxy_set_header Connection '';
-        proxy_http_version 1.1;
-        chunked_transfer_encoding off;
-        proxy_buffering off;
-        proxy_cache off;
-    }
+    location / {                                                                    
+        proxy_pass http://127.0.0.1:3000;                                          
+        #proxy_pass http://unix:/run/cloud-torrent/cloud.sock; # use if listening on unixsocket
+        proxy_set_header Upgrade $http_upgrade;
+        proxy_set_header Connection $connection_upgrade;
+        proxy_http_version 1.1;                                                     
+        chunked_transfer_encoding off;                                              
+        proxy_buffering off;                                                        
+        proxy_cache off;                                                            
+    }    
 }
 ```
 
-## Full Example: Nginx with shared domain, under a directory
+## Full Example: Nginx with shared domain, under a directory `/ctorrent/`
 ```text
+map $http_upgrade $connection_upgrade {
+    default upgrade;
+    '' 	    keep-alive;
+}
 server {
     listen 443 ssl http2;
     listen [::]:443 ssl http2;
@@ -49,17 +47,14 @@ server {
         # your default site config
     }
 
-    location /ctorrent/ {
+    location /ctorrent/ {                                                                    
         proxy_pass http://127.0.0.1:3000/; # note the trailing slash here, it matters!
-    }
-
-    location /ctorrent/sync {
-        proxy_pass http://127.0.0.1:3000/sync;
-        proxy_set_header Connection '';
-        proxy_http_version 1.1;
-        chunked_transfer_encoding off;
-        proxy_buffering off;
-        proxy_cache off;
+        proxy_set_header Upgrade $http_upgrade;
+        proxy_set_header Connection $connection_upgrade;
+        proxy_http_version 1.1;                                                     
+        chunked_transfer_encoding off;                                              
+        proxy_buffering off;                                                        
+        proxy_cache off;                                                            
     }
 }
 ```
