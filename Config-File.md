@@ -45,6 +45,9 @@ Note: the keys are case-insensitive.
 AutoStart: true 
 // AutoStart Whether start torrent task on added Magnet/Torrent.
 
+AllowRuntimeConfigure: true
+//AllowRuntimeConfigure is the switch whether to offer the WEB UI configuration to users.
+
 EngineDebug: false
 // EngineDebug Print debug log from anacrolix/torrent engine (lots of them)
 
@@ -91,6 +94,9 @@ DoneCmd: ""
 SeedRatio: 1.5
 // SeedRatio The ratio of task Upload/Download data when reached, the task will be stop.
 
+SeedTime: "0s"
+// SeedTime is the time to seed after a task is done downloading, during which if `SeedRatio` is reached, the tasks will stop and deleted; after the duration, the tasks will also stop and removed. But if the waiting queue is empty, will not remove.
+
 UploadRate: High
 DownloadRate: Unlimited
 // UploadRate/DownloadRate The global speed limiter, 
@@ -102,6 +108,11 @@ TrackerListURL: https://raw.githubusercontent.com/ngosang/trackerslist/master/tr
 
 AlwaysAddTrackers: true
 // Always add tracers from TrackerListURL wheather the torrent/magnet link has it's own trackers already
+
+MaxConcurrentTask: 0
+//MaxConcurrentTask the the maximum tasks concurrently running. Too many task consumes CPU a lot, use this option to limit and queue up download task.
+
+
 
 ProxyURL: ""
 // ProxyURL Socks5 Proxy to torrent engine. Authentication should be included in the url if needed.
