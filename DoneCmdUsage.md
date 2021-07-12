@@ -11,6 +11,7 @@ CLD_TYPE=file
 CLD_HASH=12345678901234567890abcdefgabcdefg
 CLD_RESTAPI=127.0.0.1:2001
 CLD_STARTTS=1614926125
+CLD_FILENUM=1
 ```
 
 * `CLD_DIR` is same with `DownloadDirectory` in the config.
