@@ -112,8 +112,6 @@ AlwaysAddTrackers: true
 MaxConcurrentTask: 0
 //MaxConcurrentTask the the maximum tasks concurrently running. Too many task consumes CPU a lot, use this option to limit and queue up download task.
 
-
-
 ProxyURL: ""
 // ProxyURL Socks5 Proxy to torrent engine. Authentication should be included in the url if needed.
 // Eg. socks5://demo:demo@192.168.99.100:1080
