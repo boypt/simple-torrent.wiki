@@ -19,13 +19,14 @@ server {
 
     location / {                                                                    
         proxy_pass http://127.0.0.1:3000;                                          
-        #proxy_pass http://unix:/run/cloud-torrent/cloud.sock; # use if listening on unixsocket
+        #proxy_pass http://unix:/run/cloud-torrent/cloud.sock; # use if listening on unixsocket                  
         proxy_set_header Upgrade $http_upgrade;
         proxy_set_header Connection $connection_upgrade;
+	proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
         proxy_http_version 1.1;                                                     
         chunked_transfer_encoding off;                                              
         proxy_buffering off;                                                        
-        proxy_cache off;                                                            
+        proxy_cache off;                                                                                                              
     }    
 }
 ```
