@@ -129,12 +129,14 @@ ProxyURL: ""
 # ProxyURL Socks5 Proxy to torrent engine. Authentication should be included in the url if needed.
 # Eg. socks5://demo:demo@192.168.99.100:1080
 
-# ScraperURL: "https://raw.githubusercontent.com/boypt/simple-torrent/master/scraper-config.json"
+# ScraperURL: ""
 # The magnet search engine configuration file. Don't set this option (leave it commented) if not intended to.
 
+RSSUrl: ""
+# The RSS superscription list.
+Example:
 RSSUrl: |-
   http://domian./rss.xml
   http://some-other-site/rss.xml
-# The RSS superscription list.
 ```
 
