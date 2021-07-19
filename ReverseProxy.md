@@ -1,7 +1,53 @@
 It's a common usage that running `Simple Torrent` behind a proxy server.
+- [Caddy2](#caddy2)
+  * [Simple reverse proxy](#simple-reverse-proxy)
+  * [Exclude the `/dl/` path, allowing to download files without authentication.](#exclude-the---dl---path--allowing-to-download-files-without-authentication)
+  * [shared domain with other application, under a directory](#shared-domain-with-other-application--under-a-directory)
+- [Nginx](#nginx)
+  * [with dedicated domain](#with-dedicated-domain)
+  * [with shared domain, under a directory `/ctorrent/`](#with-shared-domain--under-a-directory---ctorrent--)
+- [Apache2](#apache2)
+
+
+# Caddy2
+
+Everything gets easy when it comes with caddy!
+
+##  Simple reverse proxy
+```text
+https://your.domain.tld {
+  reverse_proxy * localhost:1300
+}
+```
+
+## Exclude the `/dl/` path, allowing to download files without authentication.
+```text
+https://your.domain.tld {
+  @cld not path /dl/*
+  reverse_proxy @cld localhost:1300
+
+  file_server * {
+    root /srv/http/  #the upper path of the download dir
+    browse
+  }
+}
+```
+
+## shared domain with other application, under a directory
+```text
+https://your.domain.tld {
+  #... other path config
+
+  handle_path /cloud/* {
+    rewrite * {path}
+    reverse_proxy localhost:1300
+  }
+}
+```
+
 # Nginx
 
-## Full Example: Nginx with dedicated domain
+## with dedicated domain
 
 ```text
 
@@ -31,7 +77,7 @@ server {
 }
 ```
 
-## Full Example: Nginx with shared domain, under a directory `/ctorrent/`
+## with shared domain, under a directory `/ctorrent/`
 ```text
 map $http_upgrade $connection_upgrade {
     default upgrade;
@@ -60,70 +106,6 @@ server {
 }
 ```
 
-# Caddy2
-
-Everything gets easy when it comes with caddy!
-
-## Full Example: Simple reverse proxy
-```text
-https://your.domain.tld {
-  reverse_proxy * localhost:1300
-}
-```
-
-## Full Example: Exclude the `/dl/` path, allowing to download files without authentication.
-```text
-https://your.domain.tld {
-  @cld not path /dl/*
-  reverse_proxy @cld localhost:1300
-
-  file_server * {
-    root /srv/http/  #the upper path of the download dir
-    browse
-  }
-}
-```
-
-## Full Example: shared domain with other application, under a directory
-```text
-https://your.domain.tld {
-  #... other path config
-
-  handle_path /cloud/* {
-    rewrite * {path}
-    reverse_proxy localhost:1300
-  }
-}
-```
-
-
-
-# Caddy1 (caddy reached it's end of life)
-
-## Full Example: Caddy with dedicated domain
-```text
-https://your.domain.tld {
-  proxy / http://127.0.0.1:3000 {
-    transparent
-  }
-}
-```
-
-## Full Example: Caddy with shared domain, under directory
-
-```text
-https://your.domain.tld {
-
-  #default site config
-  root /srv/http
-  browse
-
-  proxy /ctorrent http://127.0.0.1:3000 {
-    transparent
-    without /ctorrent
-  }
-}
-```
 
 # Apache2 
 
