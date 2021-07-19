@@ -124,3 +124,28 @@ https://your.domain.tld {
   }
 }
 ```
+
+# Apache2 
+
+Enable the following modules:
+```
+a2enmod rewrite
+a2enmod proxy
+a2enmod proxy_http
+a2enmod proxy_wstunnel
+```
+
+The working conf:
+```
+<VirtualHost *:80>
+#  ServerName www.domain2.com
+
+  RewriteEngine On
+  RewriteCond %{HTTP:Upgrade} =websocket [NC]
+  RewriteRule /(.*)           ws://127.0.0.1:3000/$1 [P,L]
+  ProxyPreserveHost On
+
+  ProxyPass / http://127.0.0.1:3000/
+  ProxyPassReverse / http://127.0.0.1:3000/
+</VirtualHost>
+```
