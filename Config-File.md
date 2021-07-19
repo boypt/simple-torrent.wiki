@@ -39,7 +39,7 @@ Most of the items can be edited in WEB-UI on the fly in the config board. (Click
 
 An example of `config.yaml` (not all keys are necessary)
 
-Note: the keys are case-insensitive.
+**Note: the keys are case-insensitive.**
 
 ```yaml
 AutoStart: true 
