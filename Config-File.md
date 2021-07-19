@@ -71,7 +71,8 @@ DisableUTP: false
 # In recent versions, the UTP process cause quite high CPU usage. Set to true can ease the situation.
 
 NoDefaultPortForwarding: true
-# Don't broadcast the UPNP request for gateway port forwarding, which is unnecessary in machines that has public IP (of which this program is mean for?)
+# Don't broadcast the UPNP request for gateway port forwarding, 
+# which is unnecessary in machines that has public IP (of which this program is mean for?)
 
 DownloadDirectory: /home/ubuntu/Workdir/cloud-torrent/downloads
 # DisableEncryption A switch disables [BitTorrent protocol encryption](https://en.wikipedia.org/wiki/BitTorrent_protocol_encryption)
@@ -83,19 +84,23 @@ EnableUpload: true
 # EnableUpload Whether send chunks to peers
 
 EnableSeeding: true
-# EnableSeeding Whether upload even after there's nothing further for us. By default uploading is not altruistic, we'll only upload to encourage the peer to reciprocate.
+# EnableSeeding Whether upload even after there's nothing further for us. 
+# By default uploading is not altruistic, we'll only upload to encourage the peer to reciprocate.
 
 IncomingPort: 50007
 # IncomingPort The port SimpleTorrent listens to.
 
 DoneCmd: ""
-# DoneCmd is An external program to call on task finished. See [DoneCmd Usage](https://github.com/boypt/simple-torrent/wiki/DoneCmdUsage).
+# DoneCmd is An external program to be called on task finished.
+# See [DoneCmd Usage](https://github.com/boypt/simple-torrent/wiki/DoneCmdUsage).
 
 SeedRatio: 1.5
 # SeedRatio The ratio of task Upload/Download data when reached, the task will be stop.
 
 SeedTime: "0s"
-# SeedTime is the time to seed after a task is done downloading, during which if `SeedRatio` is reached, the tasks will stop and deleted; after the duration, the tasks will also stop and removed. But if the waiting queue is empty, will not remove.
+# SeedTime is the time to seed after a task is done downloading,
+# during which if `SeedRatio` is reached, the tasks will stop and deleted; 
+# after the duration, the tasks will also stop and removed. But if the waiting queue is empty, will not remove.
 
 UploadRate: High
 DownloadRate: Unlimited
@@ -103,14 +108,22 @@ DownloadRate: Unlimited
 # a fixed level amoung Low(~50k/s), Medium(~500k/s) and High(~1500k/s) is accepted , Unlimited / 0 
 # or empty result in unlimited rate, or a customed value eg: 850k/720kb/2.85MB.
 
-TrackerListURL: https://raw.githubusercontent.com/ngosang/trackerslist/master/trackers_best.txt
-# TrackerListURL A https URL to a trackers list, this option is design to retrive public trackers from https://github.com/ngosang/trackerslist.
+TrackerList: ""
+# TrackerList is the list of trackers.
+# If empty (default), program will download a list from `https://raw.githubusercontent.com/ngosang/trackerslist/master/trackers_best.txt`
+# You can specify a list trackers; or a line starts with `remote:` will be downloaded as a list.
+# Example:
+TrackerList: |-
+  remote:https://raw.githubusercontent.com/ngosang/trackerslist/master/trackers_best.txt
+  http://p4p.arenabg.com:1337/announce
 
+  
 AlwaysAddTrackers: true
 # Always add tracers from TrackerListURL wheather the torrent/magnet link has it's own trackers already
 
 MaxConcurrentTask: 0
-#MaxConcurrentTask the the maximum tasks concurrently running. Too many task consumes CPU a lot, use this option to limit and queue up download task.
+# MaxConcurrentTask the the maximum tasks concurrently running. 
+# Too many task consumes CPU a lot, use this option to limit and queue up download task.
 
 ProxyURL: ""
 # ProxyURL Socks5 Proxy to torrent engine. Authentication should be included in the url if needed.
