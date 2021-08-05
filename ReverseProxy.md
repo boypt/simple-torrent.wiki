@@ -1,4 +1,7 @@
 It's a common usage that running `Simple Torrent` behind a proxy server.
+
+**NOTE**: `simple-torrent` shouldn't be on TLS mode when used with a reverse proxy. 
+
 - [Caddy2](#caddy2)
   * [Simple reverse proxy](#simple-reverse-proxy)
   * [Exclude the `/dl/` path, allowing to download files without authentication.](#exclude-the---dl---path--allowing-to-download-files-without-authentication)
