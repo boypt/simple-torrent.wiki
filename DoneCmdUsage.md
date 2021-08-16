@@ -40,3 +40,24 @@ The second line is the stdout/stderr output combined from the external program.
 If there were errors running the program, the message also logged here.
 
 Note that there maybe spaces in the variable `CLD_PATH`, when the program is an shell script, remember to double quote it: `echo "$CLD_PATH"`
+
+# Debug The script
+
+You don't need to wait for a downloaded torrent to test a script for `doneCMD`. Use the bash `env` can easily produce the running environment.
+
+In the following example, prefix with `env ...` gives all the environments like SimpleTorrent does to `doneCMD.sh`.
+
+The switch `bash -x` will show details on every line executed.
+
+```
+env \
+  CLD_DIR=/srv/http/dl/cloud \
+  CLD_RESTAPI=localhost:3001 \
+  CLD_PATH="Some Downloaded File.mp4" \
+  CLD_HASH=12345678901234567890abcdefgabcdefg \
+  CLD_TYPE=file \
+  CLD_SIZE=789554712 \
+  CLD_STARTTS=1629104374 \
+  CLD_FILENUM=1 \
+  bash -x /path/to/your/doneCMD.sh
+```
