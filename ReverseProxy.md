@@ -53,10 +53,9 @@ https://your.domain.tld {
 ## with dedicated domain
 
 ```text
-
 map $http_upgrade $connection_upgrade {
     default upgrade;
-    '' 	    keep-alive;
+    ''      $http_connection;
 }
 
 server {
